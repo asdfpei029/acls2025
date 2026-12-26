@@ -186,7 +186,7 @@ body{overflow:hidden}
           <tr><th>心律</th><th>建議能量（雙相波）</th></tr>
           <tr><td>有脈搏不穩定單型 VT</td><td><strong>100 J</strong>（可升至200/300/360 J）</td></tr>
           <tr><td>SVT 不穩定（規則窄 QRS）</td><td><strong>50–100 J</strong></td></tr>
-          <tr><td>AF（心房顫動）不穩定</td><td><strong>120–200 J</strong></td></tr>
+          <tr><td>AF（心房顫動）不穩定</td><td><strong>≥200 J</strong>（失敗再往上加）</td></tr>
           <tr><td>Atrial Flutter 不穩定</td><td><strong>200 J</strong></td></tr>
         </table>
       </div></div>
@@ -283,7 +283,7 @@ body{overflow:hidden}
           <tr><td>ROSC 後：收縮壓 ≥90</td><td>SBP ≥90 <strong>+ MAP ≥65</strong></td></tr>
           <tr><td>IO：IV 失敗後使用</td><td>IV 無法快速取得時<strong>立即使用</strong></td></tr>
           <tr><td>傳統 Valsalva</td><td><strong>Modified Valsalva</strong> 效果更佳（成功率 43% vs 17%）</td></tr>
-          <tr><td>ROSC 後 O2：高流量</td><td>SpO2 目標 <strong>92–98%</strong>（避免高氧）</td></tr>
+          <tr><td>ROSC 後 O2：高流量</td><td>SpO2 目標 <strong>90–98%</strong>（避免高氧）</td></tr>
           <tr><td>CCF 目標 &gt;60%</td><td>CCF 目標 <strong>&gt;80%</strong></td></tr>
         </table>
       </div></div>
@@ -481,7 +481,7 @@ tachy:[
 {type:'arrow'},
 {type:'decision',text:'是否不穩定？\n（低血壓、意識改變、缺血胸痛、急性心衰）'},
 {type:'arrow',label:'不穩定'},
-{type:'danger',label:'立即同步電擊',text:'SVT/AFL：50–100J　VT（單型）：100J\nAF：120–200J　WPW+AF：200J（去顫劑量）\n→ 意識清醒先鎮靜'},
+{type:'danger',label:'立即同步電擊',text:'SVT：50–100J　VT（單型）：100J\nAF：≥200J　AFL：200J　WPW+AF：200J（去顫劑量）\n→ 意識清醒先鎮靜'},
 {type:'arrow',label:'穩定 → 分析心律'},
 {type:'decision',text:'QRS 窄（<120ms）且規則？（通常為 SVT）'},
 {type:'arrow',label:'是'},
@@ -492,15 +492,15 @@ tachy:[
 rosc:[
 {type:'success',label:'ROSC 確認',text:'ETCO2 突升 ≥35–40 mmHg / 動脈壓波形 / 可觸摸脈搏 / 血壓恢復'},
 {type:'arrow',label:'立即處置（關鍵10分鐘）'},
-{type:'action',label:'呼吸管理',text:'SpO2 目標 92–98%（避免高氧！）\nPaCO2 目標 35–45 mmHg（避免過度換氣）'},
+{type:'action',label:'呼吸管理',text:'SpO2 目標 90–98%（避免高氧！）\nPaCO2 目標 35–45 mmHg（避免過度換氣）'},
 {type:'arrow'},
 {type:'action',label:'循環支持',text:'SBP 目標 ≥90 mmHg；MAP 目標 65–100 mmHg\n低血壓→補液 + Norepinephrine（首選）'},
 {type:'arrow'},
 {type:'danger',label:'立即做 12-Lead ECG',text:'STEMI → 無論神經學狀況，建議緊急心導管（PCI）\nDoor-to-Balloon 目標：<90分鐘'},
 {type:'arrow'},
-{type:'action',label:'神經保護（TTM）',text:'仍昏迷（GCS<8）→ 考慮 TTM\n目標體溫：32–37.5°C（2025：避免發燒>37.5°C 是核心）\n至少24小時；復溫速度 ≤0.25°C/hr'},
+{type:'action',label:'神經保護（TTM）',text:'仍昏迷（GCS<8）→ 考慮 TTM\n目標體溫：32–37.5°C（2025：避免發燒>37.5°C 是核心）\n至少36小時；復溫：臨床試驗多用 0.25–0.5°C/hr'},
 {type:'arrow'},
-{type:'action',label:'血糖控制',text:'目標 140–180 mg/dL\n避免低血糖（<80 mg/dL）'},
+{type:'action',label:'血糖控制',text:'目標 70–180 mg/dL\n避免低血糖（<70 mg/dL）'},
 ],
 };
 
@@ -714,7 +714,7 @@ const EXAM_TOP15=[
 '不穩定心搏過速→立即同步電擊（先鎮靜若可行）',
 'WPW+AF：禁AV node blockers→電擊或Procainamide',
 'Torsades de Pointes → Magnesium 2g IV',
-'ROSC後：SpO2 92–98%，PaCO2 35–45，MAP≥65，避免發燒，血糖140–180',
+'ROSC後：SpO2 90–98%，PaCO2 35–45，MAP≥65，避免發燒，血糖70–180',
 '孕婦CPR：手動子宮向左移位；5分鐘無ROSC→緊急剖腹產（PMCD）'
 ];
 
@@ -753,10 +753,10 @@ const EXAM_NUMBERS=[
 {q:'CPSS（辛辛那提中風量表）靈敏度',a:'1項異常→中風可能性72%'},
 ]},
 {cat:'ROSC 後目標',items:[
-{q:'SpO2目標（避免高氧）',a:'92–98%'},
+{q:'SpO2目標（避免高氧）',a:'90–98%'},
 {q:'PaCO2目標（避免過度換氣）',a:'35–45 mmHg'},
 {q:'MAP目標',a:'≥65 mmHg'},
-{q:'血糖目標',a:'140–180 mg/dL'},
+{q:'血糖目標',a:'70–180 mg/dL'},
 {q:'TTM目標體溫（2025）',a:'32–37.5°C（核心：避免>37.5°C）'},
 ]},
 ];
@@ -783,7 +783,7 @@ const TRAPS=[
 'PEA誤以為要用Atropine → 不建議！對PEA/Asystole無效',
 '不穩定VT猶豫用藥 → 應立即同步電擊，不要浪費時間試藥',
 'WPW+AF用Adenosine或Digoxin → 危險！可能致VF',
-'ROSC後給100% O2 → 高氧可能有害，目標SpO2 92–98%',
+'ROSC後給100% O2 → 高氧可能有害，目標SpO2 90–98%',
 '過度換氣（>10次/分）→ 胸內壓升高，減少靜脈回流和CO',
 'CPR中斷>10秒（如準備插管）→ 需同步訓練，CCF目標>80%',
 'Sodium Bicarb後ETCO2升高誤判為ROSC → 需多重指標確認（ETCO2+脈搏+血壓）',
@@ -809,7 +809,7 @@ drug:[
 ],
 rhythm:[
 {title:'心律處置大原則',text:'VF/pVT → 電擊（可電擊）\nPEA/Asystole → 不電擊、Epi + 找5H5T\n有脈搏同步電擊\n無脈搏去顫'},
-{title:'電擊能量口訣',text:'VF/pVT去顫：200J（雙相）\nVT同步：100J起\nSVT同步：50–100J\nAF同步：120–200J\nWPW+AF：200J去顫'},
+{title:'電擊能量口訣',text:'VF/pVT去顫：200J（雙相）\nVT同步：100J起\nSVT同步：50–100J\nAF同步：≥200J\nAFL同步：200J\nWPW+AF：200J去顫'},
 {title:'SVT處置順序',text:'1. Modified Valsalva（吹氣+平躺+抬腿，成功率43%）\n2. Adenosine 6mg→12mg→12mg\n3. Diltiazem 或 Metoprolol\n4. 不穩定→立刻同步電擊'},
 {title:'WPW+AF禁藥口訣',text:'WPW+AF → 禁：Adenosine/Digoxin/CCB/β-blocker\n（加速旁道傳導→VF！）\n→ 電擊（首選）或 Procainamide'},
 {title:'Sinus Tach 口訣',text:'Sinus Tach 是症狀，不是疾病\n→ 找原因（發燒/缺氧/脫水/出血/疼痛）\n不電擊、不給抗心律不整藥'},
@@ -822,9 +822,9 @@ scenario:[
 {title:'中風重要記憶',text:'BEFAST：平衡/眼睛/臉/手臂/說話/時間\ntPA時間窗：4.5小時內\ntPA前血壓：<185/110 mmHg\nD2N目標：≤60分鐘\n不給含糖點滴！（用生理食鹽水）\ntPA效果：減少神經損傷，但不降低死亡率'},
 ],
 rosc:[
-{title:'ROSC後目標口訣',text:'SpO2 92–98%（避免高氧）\nPaCO2 35–45 mmHg（避免過度換氣）\nMAP ≥65 mmHg\n血糖 140–180 mg/dL\n體溫 <37.5°C（避免發燒）'},
-{title:'TTM 2025更新',text:'舊版：嚴格33°C（或36°C）\n2025新版：32–37.5°C均可\n核心：「避免發燒（>37.5°C）」\n復溫速度：≤0.25°C/hr'},
-{title:'ROSC後立即做什麼',text:'1. 12-Lead ECG → STEMI→緊急PCI\n2. 呼吸：SpO2 92–98%，PaCO2 35–45\n3. 循環：MAP≥65，低血壓→Norepinephrine\n4. 神經：仍昏迷→考慮TTM\n5. 血糖：目標140–180 mg/dL'},
+{title:'ROSC後目標口訣',text:'SpO2 90–98%（避免高氧）\nPaCO2 35–45 mmHg（避免過度換氣）\nMAP ≥65 mmHg\n血糖 70–180 mg/dL\n體溫 <37.5°C（避免發燒）'},
+{title:'TTM 2025更新',text:'舊版：嚴格33°C（或36°C）\n2025新版：32–37.5°C均可\n核心：「避免發燒（>37.5°C）」\n至少36小時\n復溫：臨床試驗多用 0.25–0.5°C/hr'},
+{title:'ROSC後立即做什麼',text:'1. 12-Lead ECG → STEMI→緊急PCI\n2. 呼吸：SpO2 90–98%，PaCO2 35–45\n3. 循環：MAP≥65，低血壓→Norepinephrine\n4. 神經：仍昏迷→考慮TTM\n5. 血糖：目標70–180 mg/dL'},
 {title:'ROSC確認方法',text:'ETCO2突升≥35–40mmHg（最敏感早期指標）\n動脈壓波形出現\n觸摸到可靠脈搏\n血壓恢復可測量\n意識或自主呼吸恢復'},
 ],
 };
@@ -836,7 +836,7 @@ const UPDATES=[
 {text:'機械式CPR不常規使用：除非無法進行手動高品質CPR',type:'yellow'},
 {text:'電氣起搏不用於已建立的心跳停止',type:'red'},
 {text:'Modified Valsalva：吹氣後迅速平躺+抬腿，效果優於傳統Valsalva（43% vs 17%）',type:'green'},
-{text:'ROSC後高氧避免：SpO2目標92–98%，PaCO2 35–45mmHg',type:'blue'},
+{text:'ROSC後高氧避免：SpO2目標90–98%，PaCO2 35–45mmHg',type:'blue'},
 {text:'CCF目標更新：目標>80%（舊版>60%）',type:'blue'},
 ];
 
